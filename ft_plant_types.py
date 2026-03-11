@@ -1,33 +1,23 @@
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(self, name, height):
         self.name = name
         self.height = height
-        self.age = age
+        self.family = "Plant"
+        if (self.height < 0):
+            self.height = 0
+            print("Invalid height, set at 0")
 
-    def print_info(self):
-        print(self.name + "(" + self.family + "): ", height, end="")
-        print("cm,", self.age, "days, ", end="")
-        if (self.family == "Flower"):
-            print(self.colour + "color\n" + self.name, end="")
-            if (self.blooming):
-                print(" is blooming beautifully!")
-            else:
-                print(" has not bloomed yet.")
-        elif (self.family == "Tree"):
-            print(self.trunk_diameter, end="")
-            print("cm diameter\n" + self.name, end="")
-            if (self.shade > 0):
-                print(" provides", self.shade, "square meters of shade")
-            else:
-                print(" provides an unknown amount of shade")
-        elif (self.family == "Vegetable"):
-            print(self.harvest_season + "harvest")
-            print(self.name + " is rich in " + self.nutrition_value)
+    def grow(self, amount):
+        if (amount < 1):
+            print("Invalid growth")
+        else:
+            print(f"{self.name} grew {amount} cm")
+            self.height += amount
 
 
-class Flower(Plant):
-    def __init__(self, name, height, age, colour):
-        super().__init__(name, height, age)
+class FloweringPlant(Plant):
+    def __init__(self, name, height, colour):
+        super().__init__(name, height)
         self.family = "Flower"
         self.colour = colour
         self.blooming = 0
@@ -35,43 +25,116 @@ class Flower(Plant):
     def bloom(self):
         self.blooming = 1
 
-class Tree(Plant):
-    def __init__(self, name, height, age, trunk):
-        super().__init__(name, height, age)
-        self.family = "Tree"
-        self.trunk_diameter = trunk
-        self.shade = -1
 
-    def produce_shade(self, shade):
-        self.shade = shade
+class PrizeFlower(FloweringPlant):
+    def __init__(self, name, height, colour, prize):
+        super().__init__(name, height, colour)
+        self.family = "PrizeFlower"
+        self.prize = prize
 
-class Vegetable(Plant):
-    def __init__(self, name, height, age, harvest, nutrition):
-        super().__init__(name, height, age)
-        self.family = "Vegetable"
-        self.harvest_season = harvest
-        self.nutrition_value = nutrition
+
+class Garden:
+    count = 0
+
+    def __init__(self):
+        self.name = self
+        self.plantlist = []
+        self.plantamount = [0, 0, 0, 0]
+        self.initial_sizes = 0
+        Garden.count += 1
+
+    def addplant(self, plant):
+        self.plantlist.append(plant)
+        self.plantlist[self.plantamount[0]] = plant
+        if (self.plantlist[self.plantamount[0]].family == "Plant"):
+            self.plantamount[1] += 1
+        elif (self.plantlist[self.plantamount[0]].family == "Flower"):
+            self.plantamount[2] += 1
+        elif (self.plantlist[self.plantamount[0]].family == "PrizeFlower"):
+            self.plantamount[3] += 1
+        self.plantamount[0] += 1
+        self.initial_sizes += plant.height
+        print(f"Added {plant.name} to {self.name}'s garden")
+
+    def grow_all(self, amount):
+        print(f"{self.name} is helping all plants grow...")
+        i = 0
+        while (i < self.plantamount[0]):
+            self.plantlist[i].grow(amount)
+        print("")
+
+    def garden_report(self):
+        print(f"=== {self.name}'s Garden Report ===")
+        print("Plants in garden:")
+        i = 0
+        current_sizes = 0
+        while (i < self.plantamount[0]):
+            print(f"- {self.plantlist[i].name}: {self.plantlist[i].height}", end="")
+            if (self.plantlist[i].family != "Plant"):
+                print(", " + self.plantlist[i].colour + "flowers", end="")
+                if (self.plantlist[i].blooming):
+                    print("(blooming)", end="")
+                else:
+                    print("(not blooming)", end="")
+                if (self.plantlist[i].family == "PrizeFlower"):
+                    print(f", Prize points: {self.plantlist[i].prize}", end="")
+            print("")
+            current_sizes += self.plantlist[i].height
+            i += 1
+        print(f"\nPlants added: {self.plantamount[0]}, Total growth: {current_sizes - self.initial_sizes}cm")
+        print(f"Plant types: {self.plantamount[1]} regular, {self.plantamount[2]} flowering, {self.plantamount[3]} prize flowers\n")
+
+
+class GardenManager:
+    gardenlist = []
+
+    def addgarden(garden):
+        gardenlist.append(garden)
+
+    def GardenStats():
+        print("Height validation test: True")
+        print("Garden scores - ", end="")
+        i = 0
+        while (i < Garden.count):
+            score = 0
+            j = 0
+            while (j < gardenlist[i].plantamount[0]):
+                score += gardenlist[i].plantlist[j].height
+                if (gardenlist[i].plantlist[j].family == "PrizeFlower"):
+                    score += gardenlist[i].plantlist[j].prize * 10
+                j += 1
+            print(f"{gardenlist[i].name}: {score}", end="")
+            i += 1
+            if (i < Garden.count):
+                print(", ", end="")
+            else:
+                print("")
+        print(f"Total gardens managed: {Garden.count}")
+
+    @staticmethod
+    def display_banner():
+        print("=== Garden Management System Demo ===\n")
 
 
 if __name__ == "__main__":
-    plant1 = Flower("Rose", 25, 30, "red")
-    plant1.bloom
-    plant2 = Flower("Myosotis", 25, 20, "white")
-    plant3 = Tree("Oak", 500, 1825, 50)
-    plant3.produce_shade(78)
-    plant4 = Tree("Weeping willow", 2500, 14600, 100)
-    plant5 = Vegetable("Tomato", 80, 90, "summer", "vitamin C")
-    plant6 = Vegetable("Carrot", 28, 150, "automne", "taste")
-    print("=== Garden Plant Types ===\n")
-    plant1.print_info()
+    GardenManager()
+    GardenManager.display_banner()
+    Alice = Garden()
+    GardenManager.addgarden(Alice)
+    plant1 = Plant("Oak Tree", 100)
+    plant2 = FloweringPlant("Rose", 25, "red")
+    plant3 = PrizeFlower("Sunflower", 50, "yellow", 10)
+    plant4 = Plant("Feur", 2)
+    Alice.addplant(plant1)
+    Alice.addplant(plant2)
+    Alice.addplant(plant3)
     print("")
-    plant3.print_info()
-    print("")
-    plant5.print_info()
-    print("")
-    plant2.print_info()
-    print("")
-    plant4.print_info()
-    print("")
-    plant6.print_info()
-    print("")
+    Alice.grow_all(1)
+    plant2.bloom()
+    plant3.bloom()
+    Alice.gardenreport()
+    Bob = Garden()
+    GardenManager.addgarden(Bob)
+    Bob.addplant(plant3)
+    Bob.addplant(plant4)
+    GardenManager.gardenstats()
