@@ -36,8 +36,8 @@ class PrizeFlower(FloweringPlant):
 class Garden:
     count = 0
 
-    def __init__(self):
-        self.name = self
+    def __init__(self, name):
+        self.name = name
         self.plantlist = []
         self.plantamount = [0, 0, 0, 0]
         self.initial_sizes = 0
@@ -61,6 +61,7 @@ class Garden:
         i = 0
         while (i < self.plantamount[0]):
             self.plantlist[i].grow(amount)
+            i += 1
         print("")
 
     def garden_report(self):
@@ -73,9 +74,9 @@ class Garden:
             if (self.plantlist[i].family != "Plant"):
                 print(", " + self.plantlist[i].colour + "flowers", end="")
                 if (self.plantlist[i].blooming):
-                    print("(blooming)", end="")
+                    print(" (blooming)", end="")
                 else:
-                    print("(not blooming)", end="")
+                    print(" (not blooming)", end="")
                 if (self.plantlist[i].family == "PrizeFlower"):
                     print(f", Prize points: {self.plantlist[i].prize}", end="")
             print("")
@@ -89,7 +90,7 @@ class GardenManager:
     gardenlist = []
 
     def addgarden(garden):
-        gardenlist.append(garden)
+        GardenManager.gardenlist.append(garden)
 
     def GardenStats():
         print("Height validation test: True")
@@ -98,12 +99,12 @@ class GardenManager:
         while (i < Garden.count):
             score = 0
             j = 0
-            while (j < gardenlist[i].plantamount[0]):
-                score += gardenlist[i].plantlist[j].height
-                if (gardenlist[i].plantlist[j].family == "PrizeFlower"):
-                    score += gardenlist[i].plantlist[j].prize * 10
+            while (j < GardenManager.gardenlist[i].plantamount[0]):
+                score += GardenManager.gardenlist[i].plantlist[j].height
+                if (GardenManager.gardenlist[i].plantlist[j].family == "PrizeFlower"):
+                    score += GardenManager.gardenlist[i].plantlist[j].prize * 4
                 j += 1
-            print(f"{gardenlist[i].name}: {score}", end="")
+            print(f"{GardenManager.gardenlist[i].name}: {score}", end="")
             i += 1
             if (i < Garden.count):
                 print(", ", end="")
@@ -119,22 +120,23 @@ class GardenManager:
 if __name__ == "__main__":
     GardenManager()
     GardenManager.display_banner()
-    Alice = Garden()
-    GardenManager.addgarden(Alice)
+    garden1 = Garden("Alice")
+    GardenManager.addgarden(garden1)
     plant1 = Plant("Oak Tree", 100)
     plant2 = FloweringPlant("Rose", 25, "red")
     plant3 = PrizeFlower("Sunflower", 50, "yellow", 10)
-    plant4 = Plant("Feur", 2)
-    Alice.addplant(plant1)
-    Alice.addplant(plant2)
-    Alice.addplant(plant3)
+    plant4 = Plant("Feur", 1)
+    garden1.addplant(plant1)
+    garden1.addplant(plant2)
+    garden1.addplant(plant3)
     print("")
-    Alice.grow_all(1)
+    garden1.grow_all(1)
     plant2.bloom()
     plant3.bloom()
-    Alice.gardenreport()
-    Bob = Garden()
-    GardenManager.addgarden(Bob)
-    Bob.addplant(plant3)
-    Bob.addplant(plant4)
-    GardenManager.gardenstats()
+    garden1.garden_report()
+    garden2 = Garden("Bob")
+    GardenManager.addgarden(garden2)
+    garden2.addplant(plant3)
+    garden2.addplant(plant4)
+    print("")
+    GardenManager.GardenStats()
