@@ -36,6 +36,10 @@ class PrizeFlower(FloweringPlant):
 class Garden:
     count = 0
 
+    @staticmethod
+    def printanotherbanner(name):
+        print(f"=== {name}'s Garden Report ===")
+
     def __init__(self, name):
         self.name = name
         self.plantlist = []
@@ -65,78 +69,83 @@ class Garden:
         print("")
 
     def garden_report(self):
-        print(f"=== {self.name}'s Garden Report ===")
+        self.printanotherbanner(self.name)
         print("Plants in garden:")
         i = 0
         current_sizes = 0
         while (i < self.plantamount[0]):
-            print(f"- {self.plantlist[i].name}: {self.plantlist[i].height}", end="")
+            print(f"- {self.plantlist[i].name}", end=": ")
+            print(f"{self.plantlist[i].height}", end="cm")
             if (self.plantlist[i].family != "Plant"):
-                print(", " + self.plantlist[i].colour + "flowers", end="")
+                print(", " + self.plantlist[i].colour, end=" flowers")
                 if (self.plantlist[i].blooming):
-                    print(" (blooming)", end="")
+                    print(end=" (blooming)")
                 else:
-                    print(" (not blooming)", end="")
+                    print(end=" (not blooming)")
                 if (self.plantlist[i].family == "PrizeFlower"):
                     print(f", Prize points: {self.plantlist[i].prize}", end="")
-            print("")
+            print()
             current_sizes += self.plantlist[i].height
             i += 1
-        print(f"\nPlants added: {self.plantamount[0]}, Total growth: {current_sizes - self.initial_sizes}cm")
-        print(f"Plant types: {self.plantamount[1]} regular, {self.plantamount[2]} flowering, {self.plantamount[3]} prize flowers\n")
+        print(f"\nPlants added: {self.plantamount[0]}", end=", Total growth: ")
+        print(f"{current_sizes - self.initial_sizes}cm")
+        print(f"Plant types: {self.plantamount[1]} regular, "
+              f"{self.plantamount[2]} flowering, "
+              f"{self.plantamount[3]} prize flowers\n")
 
 
 class GardenManager:
     gardenlist = []
 
-    def addgarden(garden):
+    def create_garden_network(garden):
         GardenManager.gardenlist.append(garden)
 
-    def GardenStats():
-        print("Height validation test: True")
-        print("Garden scores - ", end="")
-        i = 0
-        while (i < Garden.count):
-            score = 0
-            j = 0
-            while (j < GardenManager.gardenlist[i].plantamount[0]):
-                score += GardenManager.gardenlist[i].plantlist[j].height
-                if (GardenManager.gardenlist[i].plantlist[j].family == "PrizeFlower"):
-                    score += GardenManager.gardenlist[i].plantlist[j].prize * 4
-                j += 1
-            print(f"{GardenManager.gardenlist[i].name}: {score}", end="")
-            i += 1
-            if (i < Garden.count):
-                print(", ", end="")
-            else:
-                print("")
-        print(f"Total gardens managed: {Garden.count}")
+    class GardenStats():
+        def showstats():
+            print("Height validation test: True")
+            print(end="Garden scores - ")
+            i = 0
+            while (i < Garden.count):
+                score = 0
+                j = 0
+                while (j < GardenManager.gardenlist[i].plantamount[0]):
+                    plant = GardenManager.gardenlist[i].plantlist[j]
+                    score += plant.height
+                    if (plant.family == "PrizeFlower"):
+                        score += plant.prize * 4
+                    j += 1
+                print(f"{GardenManager.gardenlist[i].name}: {score}", end="")
+                i += 1
+                if (i < Garden.count):
+                    print(end=", ")
+                else:
+                    print()
+            print(f"Total gardens managed: {Garden.count}")
 
-    @staticmethod
-    def display_banner():
-        print("=== Garden Management System Demo ===\n")
+
+def display_banner():
+    print("=== Garden Management System Demo ===\n")
 
 
 if __name__ == "__main__":
-    GardenManager()
-    GardenManager.display_banner()
-    garden1 = Garden("Alice")
-    GardenManager.addgarden(garden1)
     plant1 = Plant("Oak Tree", 100)
     plant2 = FloweringPlant("Rose", 25, "red")
     plant3 = PrizeFlower("Sunflower", 50, "yellow", 10)
     plant4 = Plant("Feur", 1)
+    garden2 = Garden("Bob")
+    GardenManager.create_garden_network(garden2)
+    garden2.addplant(plant3)
+    garden2.addplant(plant4)
+    print()
+    display_banner()
+    garden1 = Garden("Alice")
+    GardenManager.create_garden_network(garden1)
     garden1.addplant(plant1)
     garden1.addplant(plant2)
     garden1.addplant(plant3)
-    print("")
+    print()
     garden1.grow_all(1)
     plant2.bloom()
     plant3.bloom()
     garden1.garden_report()
-    garden2 = Garden("Bob")
-    GardenManager.addgarden(garden2)
-    garden2.addplant(plant3)
-    garden2.addplant(plant4)
-    print("")
-    GardenManager.GardenStats()
+    GardenManager.GardenStats.showstats()
