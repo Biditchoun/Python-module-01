@@ -1,11 +1,11 @@
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(self: str, name: str, height: int, age: int):
         self.name = name
         self.height = height
         self.age = age
 
 
-def display_info(plant):
+def display_info(plant: Plant):
     print(plant.name + ":", plant.height, end="")
     print("cm,", plant.age, "days old")
 

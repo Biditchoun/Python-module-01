@@ -1,10 +1,10 @@
 class Plant:
-    def __init__(self, name, height, age):
+    def __init__(self: str, name: str, height: int, age: int):
         self.name = name
         self.height = height
         self.age = age
 
-    def print_info(self):
+    def print_info(self: str):
         print(self.name, "(" + self.family + "):", self.height, end="")
         print("cm,", self.age, "days, ", end="")
         if (self.family == "Flower"):
@@ -26,29 +26,30 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name, height, age, colour):
+    def __init__(self: str, name: str, height: int, age: int, colour: str):
         super().__init__(name, height, age)
         self.family = "Flower"
         self.colour = colour
         self.blooming = 0
 
-    def bloom(self):
+    def bloom(self: str):
         self.blooming = 1
 
 
 class Tree(Plant):
-    def __init__(self, name, height, age, trunk):
+    def __init__(self: str, name: str, height: int, age: int, trunk: int):
         super().__init__(name, height, age)
         self.family = "Tree"
         self.trunk_diameter = trunk
         self.shade = -1
 
-    def produce_shade(self, shade):
+    def produce_shade(self: str, shade: int):
         self.shade = shade
 
 
 class Vegetable(Plant):
-    def __init__(self, name, height, age, harvest, nutrition):
+    def __init__(self: str, name: str, height: int,
+                 age: int, harvest: str, nutrition: str):
         super().__init__(name, height, age)
         self.family = "Vegetable"
         self.harvest_season = harvest

@@ -1,17 +1,17 @@
 class Plant:
-    def __init__(self, name, height, time):
+    def __init__(self: str, name: str, height: int, time: int):
         self.name = name
         self.height = height
         self.time = time
 
-    def get_info(self):
+    def get_info(self: str):
         print(self.name + ":", self.height, end="")
         print("cm,", self.time, "days old")
 
-    def grow(self, x):
+    def grow(self: str, x: int):
         self.height += x
 
-    def age(self, x):
+    def age(self: str, x: int):
         self.time += x
         self.grow(x)
 

@@ -1,5 +1,5 @@
 class Plant:
-    def __init__(self, name, height):
+    def __init__(self: str, name: str, height: int):
         self.name = name
         self.height = height
         self.family = "Plant"
@@ -7,7 +7,7 @@ class Plant:
             self.height = 0
             print("Invalid height, set at 0")
 
-    def grow(self, amount):
+    def grow(self: str, amount: int):
         if (amount < 1):
             print("Invalid growth")
         else:
@@ -16,18 +16,18 @@ class Plant:
 
 
 class FloweringPlant(Plant):
-    def __init__(self, name, height, colour):
+    def __init__(self: str, name: str, height: int, colour: str):
         super().__init__(name, height)
         self.family = "Flower"
         self.colour = colour
         self.blooming = 0
 
-    def bloom(self):
+    def bloom(self: str):
         self.blooming = 1
 
 
 class PrizeFlower(FloweringPlant):
-    def __init__(self, name, height, colour, prize):
+    def __init__(self: str, name: str, height: int, colour: str, prize: int):
         super().__init__(name, height, colour)
         self.family = "PrizeFlower"
         self.prize = prize
@@ -37,17 +37,17 @@ class Garden:
     count = 0
 
     @staticmethod
-    def printanotherbanner(name):
+    def printanotherbanner(name: str):
         print(f"=== {name}'s Garden Report ===")
 
-    def __init__(self, name):
+    def __init__(self: str, name: str):
         self.name = name
         self.plantlist = []
         self.plantamount = [0, 0, 0, 0]
         self.initial_sizes = 0
         Garden.count += 1
 
-    def addplant(self, plant):
+    def addplant(self: str, plant: str):
         self.plantlist.append(plant)
         self.plantlist[self.plantamount[0]] = plant
         if (self.plantlist[self.plantamount[0]].family == "Plant"):
@@ -60,7 +60,7 @@ class Garden:
         self.initial_sizes += plant.height
         print(f"Added {plant.name} to {self.name}'s garden")
 
-    def grow_all(self, amount):
+    def grow_all(self: str, amount: int):
         print(f"{self.name} is helping all plants grow...")
         i = 0
         while (i < self.plantamount[0]):
@@ -68,7 +68,7 @@ class Garden:
             i += 1
         print("")
 
-    def garden_report(self):
+    def garden_report(self: str):
         self.printanotherbanner(self.name)
         print("Plants in garden:")
         i = 0
@@ -97,7 +97,7 @@ class Garden:
 class GardenManager:
     gardenlist = []
 
-    def create_garden_network(garden):
+    def create_garden_network(garden: Garden):
         GardenManager.gardenlist.append(garden)
 
     class GardenStats():
